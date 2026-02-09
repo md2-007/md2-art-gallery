@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض لوحات MD2 | MD2 Art Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a1a1a;
+            --primary-gold: #d4af37;
+            --accent-copper: #b87333;
+            --bg-cream: #faf8f5;
+            --bg-dark: #0d0d0d;
+            --text-light: #f5f5f5;
+            --shadow-soft: rgba(212, 175, 55, 0.15);
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-cream);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            animation: slideDown 0.6s ease;
+        }
+
+        body.dark-mode header {
+            background: rgba(13, 13, 13, 0.95);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--accent-copper));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a:hover::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .lang-toggle, .theme-toggle {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-toggle:hover, .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-soft);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            cursor: pointer;
+        }
+
+        .paper-sizes-btn {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .paper-sizes-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-soft);
+        }
+
+        .paper-sizes-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .paper-sizes-modal.active {
+            display: flex;
+        }
+
+        .paper-sizes-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .paper-sizes-content {
+            background: #1a1a1a;
+        }
+
+        .paper-sizes-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--primary-gold);
+        }
+
+        .paper-sizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .paper-size-item {
+            background: #f8f8f8;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .paper-size-item {
+            background: #2a2a2a;
+        }
+
+        .paper-size-item:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-3px);
+        }
+
+        .paper-size-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .paper-size-name {
+            color: var(--text-light);
+        }
+
+        .paper-size-dimensions {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        body.dark-mode .paper-size-dimensions {
+            color: #aaa;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 85vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 100%);
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, var(--primary-gold) 35px, var(--primary-gold) 37px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, var(--accent-copper) 35px, var(--accent-copper) 37px);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(10deg); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        body.dark-mode .hero-subtitle {
+            color: var(--text-light);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px var(--shadow-soft);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px var(--shadow-soft);
+        }
+
+        /* Custom Order Section */
+        .custom-order-section {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            padding: 4rem 2rem;
+            margin: 5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .custom-order-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .custom-order-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .custom-order-button {
+            padding: 1.2rem 3rem;
+            background: white;
+            color: var(--primary-gold);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .custom-order-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Products Section */
+        .products {
+            max-width: 1400px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--accent-copper));
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        body.dark-mode .section-subtitle {
+            color: #aaa;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        body.dark-mode .product-card {
+            background: #1a1a1a;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-artist {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        body.dark-mode .product-artist {
+            color: #aaa;
+        }
+
+        .product-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .size-option {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: inherit;
+            font-weight: 600;
+        }
+
+        .size-option:hover, .size-option.active {
+            background: var(--primary-gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .product-price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+        }
+
+        .product-old-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 0.8rem;
+        }
+
+        .order-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .order-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-soft);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .modal-content {
+            background: #1a1a1a;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: var(--primary-dark);
+            transform: rotate(90deg);
+        }
+
+        body.dark-mode .modal-close:hover {
+            background: #2a2a2a;
+            color: var(--text-light);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-gold);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        body.dark-mode .form-label {
+            color: var(--text-light);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        body.dark-mode .form-input,
+        body.dark-mode .form-select,
+        body.dark-mode .form-textarea {
+            background: #2a2a2a;
+            border-color: #444;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .form-input::placeholder {
+            color: #888;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px var(--shadow-soft);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--primary-gold);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .file-upload-area:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--accent-copper);
+        }
+
+        .file-upload-area.dragover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--accent-copper);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .upload-text {
+            color: #aaa;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .file-preview {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .file-preview.active {
+            display: block;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .file-name {
+            font-size: 0.9rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .delivery-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .delivery-option {
+            flex: 1;
+            padding: 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .delivery-option::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .delivery-option:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        body.dark-mode .delivery-option {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        .delivery-option:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .delivery-option.active {
+            border-color: var(--primary-gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(184, 115, 51, 0.15));
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .delivery-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-gold);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            animation: checkmark 0.5s ease;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .price-summary {
+            background: #f8f8f8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .price-summary {
+            background: #2a2a2a;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .price-total {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+            border-top: 2px solid var(--primary-gold);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .submit-order {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .submit-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--shadow-soft);
+        }
+
+        .submit-order:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .submit-order:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        body.dark-mode .reviews-section {
+            background: #1a1a1a;
+        }
+
+        .review-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .review-item {
+            border-bottom-color: #333;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        body.dark-mode .review-text {
+            color: #ccc;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-gold);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+        }
+
+        /* Tooltip Styles */
+        .tooltip {
+            position: absolute;
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fadeIn 0.2s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            max-width: 200px;
+            text-align: center;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        body.dark-mode ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-copper);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            body.dark-mode .nav-links {
+                background: #1a1a1a;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .delivery-options {
+                flex-direction: column;
+            }
+
+            .paper-sizes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .cta-button, .custom-order-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        button:disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .modal, .paper-sizes-modal {
+            z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo" data-ar="معرض لوحات MD2" data-en="MD2 ART GALLERY">معرض لوحات MD2</a>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li><a href="#products" data-ar="المعرض" data-en="Gallery">المعرض</a></li>
+                <li><a href="#about" data-ar="من نحن" data-en="About">من نحن</a></li>
+                <li><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+            </ul>
+            <div style="display: flex; gap: 1rem;">
+                <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+                <button class="paper-sizes-btn" onclick="openPaperSizesModal()" data-ar="أحجام الورق" data-en="Paper Sizes">أحجام الورق</button>
+                <button class="lang-toggle" onclick="toggleLanguage()">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="paper-sizes-modal" id="paperSizesModal">
+        <div class="paper-sizes-content">
+            <button class="modal-close" onclick="closePaperSizesModal()">×</button>
+            <h2 class="paper-sizes-title" data-ar="أحجام الورق القياسية" data-en="Standard Paper Sizes">أحجام الورق القياسية</h2>
+            
+            <div class="paper-sizes-grid">
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A0</div>
+                    <div class="paper-size-dimensions">84.1 × 118.9 سم</div>
+                </div>
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A1</div>
+                    <div class="paper-size-dimensions">59.4 × 84.1 سم</div>
+                </div>
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A2</div>
+                    <div class="paper-size-dimensions">42 × 59.4 سم</div>
+                </div>
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A3</div>
+                    <div class="paper-size-dimensions">29.7 × 42 سم</div>
+                </div>
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A4</div>
+                    <div class="paper-size-dimensions">21 × 29.7 سم</div>
+                </div>
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A5</div>
+                    <div class="paper-size-dimensions">14.8 × 21 سم</div>
+                </div>
+                <div class="paper-size-item">
+                    <div class="paper-size-name">A6</div>
+                    <div class="paper-size-dimensions">10.5 × 14.8 سم</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-ar="مصدر الإبداع" data-en="Source of Creativity">مصدر الإبداع</h1>
+            <p class="hero-subtitle" data-ar="اكتشف مجموعتنا الفريدة من اللوحات الفنية الأصلية بجميع الأنواع والأساليب" data-en="Discover our unique collection of original paintings in all styles and genres">اكتشف مجموعتنا الفريدة من اللوحات الفنية الأصلية بجميع الأنواع والأساليب</p>
+            <a href="#products" class="cta-button" data-ar="استكشف المعرض" data-en="Explore Gallery">استكشف المعرض</a>
+        </div>
+    </section>
+
+    <section class="custom-order-section">
+        <h2 class="custom-order-title" data-ar="اطلب لوحتك المخصصة" data-en="Order Your Custom Painting">اطلب لوحتك المخصصة</h2>
+        <p class="custom-order-subtitle" data-ar="لديك فكرة معينة؟ أرسل لنا صورتك وسنرسمها لك بأسلوب فني احترافي" data-en="Have a specific idea? Send us your image and we'll paint it for you in professional artistic style">لديك فكرة معينة؟ أرسل لنا صورتك وسنرسمها لك بأسلوب فني احترافي</p>
+        <button class="custom-order-button" onclick="openCustomOrderModal()" data-ar="اطلب لوحة مخصصة" data-en="Order Custom Painting">اطلب لوحة مخصصة</button>
+    </section>
+
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2 class="section-title" data-ar="لوحاتنا المميزة" data-en="Featured Artworks">لوحاتنا المميزة</h2>
+            <p class="section-subtitle" data-ar="كل قطعة فنية تحكي قصة فريدة" data-en="Every piece tells a unique story">كل قطعة فنية تحكي قصة فريدة</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-badge" data-ar="الأكثر مبيعاً" data-en="Best Seller">الأكثر مبيعاً</div>
+                <img src="https://i.imgur.com/HhS71jP.jpeg" alt="Artwork 1" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+1'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="3000">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="5000">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="8000">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1000">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">3,000 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge" data-ar="خصم 20%" data-en="20% OFF">خصم 20%</div>
+                <img src="https://i.imgur.com/JdUyxrz.jpeg" alt="Artwork 2" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+2'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2200">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3000">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="4000">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1000">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,200 دج</span>
+                            <span class="product-old-price">4,500 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.imgur.com/934hBsW.jpeg" alt="Artwork 3" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+3'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A3" data-price="4200">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A4" data-price="3200">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A5" data-price="2200">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">4,200 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge" data-ar="لوحة عشوائية (انت وحظك)" data-en="Random Painting (Your Luck)">لوحة عشوائية (انت وحظك)</div>
+                <img src="https://i.imgur.com/vc9GMmo.jpeg" alt="Artwork 4" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+4'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2000">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3000">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="4000">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1500">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,000 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.imgur.com/t8hPJqv.jpeg" alt="Artwork 5" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+5'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2500">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3500">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="4500">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1500">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,500 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge" data-ar="الأكثر مبيعاً" data-en="Best Seller">الأكثر مبيعاً</div>
+                <img src="https://i.imgur.com/ryOFtGx.jpeg" alt="Artwork 6" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+6'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2000">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="4000">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="5500">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1300">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,000 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge" data-ar="خصم 15%" data-en="15% OFF">خصم 15%</div>
+                <img src="https://i.imgur.com/Wp70wSf.jpeg" alt="Artwork 7" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+7'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2800">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3500">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="5500">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1500">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,800 دج</span>
+                            <span class="product-old-price">4,000 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.imgur.com/nSBeVkd.jpeg" alt="Artwork 8" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+8'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2000">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3000">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="4000">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1000">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,000 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge" data-ar="خصم 30%" data-en="30% OFF">خصم 30%</div>
+                <img src="https://i.imgur.com/KHMppZE.jpeg" alt="Artwork 9" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+9'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2900">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3500">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="4500">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A5" data-price="1400">A5 - 14.8×21 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,900 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.imgur.com/jbs9rGS.jpeg" alt="Artwork 10" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+10'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2500">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3500">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="4200">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A1" data-price="1300">A1 - 59.4×84.1 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,500 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge" data-ar="خصم 20%" data-en="20% OFF">خصم 20%</div>
+                <img src="https://i.imgur.com/koCFcrQ.jpeg" alt="Artwork 11" class="product-image" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Painting+11'">
+                <div class="product-info">
+                    <p class="product-artist" data-ar="بواسطة: MD2" data-en="By: MD2">بواسطة: MD2</p>
+                    
+                    <div class="product-options">
+                        <button class="size-option active" data-size="A4" data-price="2700">A4 - 21×29.7 سم</button>
+                        <button class="size-option" data-size="A3" data-price="3500">A3 - 29.7×42 سم</button>
+                        <button class="size-option" data-size="A2" data-price="5000">A2 - 42×59.4 سم</button>
+                        <button class="size-option" data-size="A1" data-price="1600">A1 - 59.4×84.1 سم</button>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div>
+                            <span class="product-price">2,700 دج</span>
+                            <span class="product-old-price">4,500 دج</span>
+                        </div>
+                    </div>
+
+                    <button class="order-button" onclick="openOrderModal(this)" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeOrderModal()">×</button>
+            <h2 class="modal-title" data-ar="إتمام الطلب" data-en="Complete Order">إتمام الطلب</h2>
+            
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label class="form-label" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                    <input type="text" class="form-input" required id="orderName">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+                    <input type="tel" class="form-input" required pattern="[0-9]{10}" placeholder="مثال: 0698987992" id="orderPhone">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" placeholder="اختياري" id="orderEmail">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="الولاية" data-en="State">الولاية</label>
+                    <select class="form-select" required id="orderState">
+                        <option value="">اختر الولاية</option>
+                        <option value="الجزائر">الجزائر</option>
+                        <option value="وهران">وهران</option>
+                        <option value="سطيف">سطيف</option>
+                        <option value="قسنطينة">قسنطينة</option>
+                        <option value="بسكرة">بسكرة</option>
+                        <option value="البليدة">البليدة</option>
+                        <option value="البويرة">البويرة</option>
+                        <option value="تلمسان">تلمسان</option>
+                        <option value="تيارت">تيارت</option>
+                        <option value="تيزي وزو">تيزي وزو</option>
+                        <option value="الجلفة">الجلفة</option>
+                        <option value="جيجل">جيجل</option>
+                        <option value="سعيدة">سعيدة</option>
+                        <option value="سكيكدة">سكيكدة</option>
+                        <option value="سيدي بلعباس">سيدي بلعباس</option>
+                        <option value="عنابة">عنابة</option>
+                        <option value="قالمة">قالمة</option>
+                        <option value="المدية">المدية</option>
+                        <option value="مستغانم">مستغانم</option>
+                        <option value="المسيلة">المسيلة</option>
+                        <option value="معسكر">معسكر</option>
+                        <option value="ورقلة">ورقلة</option>
+                        <option value="البيض">البيض</option>
+                        <option value="إليزي">إليزي</option>
+                        <option value="برج بوعريريج">برج بوعريريج</option>
+                        <option value="بومرداس">بومرداس</option>
+                        <option value="الطارف">الطارف</option>
+                        <option value="تندوف">تندوف</option>
+                        <option value="تيسمسيلت">تيسمسيلت</option>
+                        <option value="الوادي">الوادي</option>
+                        <option value="خنشلة">خنشلة</option>
+                        <option value="سوق أهراس">سوق أهراس</option>
+                        <option value="تيبازة">تيبازة</option>
+                        <option value="ميلة">ميلة</option>
+                        <option value="عين الدفلى">عين الدفلى</option>
+                        <option value="النعامة">النعامة</option>
+                        <option value="عين تموشنت">عين تموشنت</option>
+                        <option value="غرداية">غرداية</option>
+                        <option value="غليزان">غليزان</option>
+                        <option value="الشلف">الشلف</option>
+                        <option value="الأغواط">الأغواط</option>
+                        <option value="أم البواقي">أم البواقي</option>
+                        <option value="باتنة">باتنة</option>
+                        <option value="بجاية">بجاية</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="العنوان الكامل" data-en="Full Address">العنوان الكامل</label>
+                    <input type="text" class="form-input" required placeholder="الشارع، الحي، الرمز البريدي" id="orderAddress">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="طريقة التوصيل" data-en="Delivery Method">طريقة التوصيل</label>
+                    <div class="delivery-options">
+                        <div class="delivery-option active" onclick="selectDelivery(this, 600)">
+                            <div class="delivery-method" style="font-weight: 700; margin-bottom: 0.5rem;" data-ar="توصيل للمنزل" data-en="Home Delivery">توصيل للمنزل</div>
+                            <div style="color: var(--primary-gold); font-weight: 600;">600 دج</div>
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 0.3rem;" data-ar="(3-7 أيام عمل)" data-en="(3-7 working days)">(3-7 أيام عمل)</div>
+                        </div>
+                        <div class="delivery-option" onclick="selectDelivery(this, 400)">
+                            <div class="delivery-method" style="font-weight: 700; margin-bottom: 0.5rem;" data-ar="توصيل لمكتب البريد" data-en="Post Office">توصيل لمكتب البريد</div>
+                            <div style="color: var(--primary-gold); font-weight: 600;">400 دج</div>
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 0.3rem;" data-ar="(7-14 يوم عمل)" data-en="(7-14 working days)">(7-14 يوم عمل)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span data-ar="سعر اللوحة" data-en="Painting Price">سعر اللوحة</span>
+                        <span id="itemPrice">3,000 دج</span>
+                    </div>
+                    <div class="price-row">
+                        <span data-ar="رسوم التوصيل" data-en="Delivery Fee">رسوم التوصيل</span>
+                        <span id="deliveryPrice">600 دج</span>
+                    </div>
+                    <div class="price-row price-total">
+                        <span data-ar="المجموع الكلي" data-en="Total Amount">المجموع الكلي</span>
+                        <span id="totalPrice">3,600 دج</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-order" data-ar="تأكيد الطلب" data-en="Confirm Order">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="customOrderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCustomOrderModal()">×</button>
+            <h2 class="modal-title" data-ar="طلب لوحة مخصصة" data-en="Custom Painting Order">طلب لوحة مخصصة</h2>
+            
+            <form id="customOrderForm" onsubmit="submitCustomOrder(event)">
+                <div class="form-group">
+                    <label class="form-label" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                    <input type="text" class="form-input" required id="customName">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+                    <input type="tel" class="form-input" required pattern="[0-9]{10}" placeholder="مثال: 0698987992" id="customPhone">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" placeholder="اختياري" id="customEmail">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="ارفع صورتك" data-en="Upload Your Image">ارفع صورتك</label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <div class="upload-icon">📷</div>
+                        <div class="upload-text" data-ar="اضغط أو اسحب الصورة هنا" data-en="Click or drag image here">اضغط أو اسحب الصورة هنا</div>
+                        <div class="upload-hint" data-ar="PNG, JPG, JPEG (الحد الأقصى: 5MB)" data-en="PNG, JPG, JPEG (Max: 5MB)">PNG, JPG, JPEG (الحد الأقصى: 5MB)</div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;" required>
+                    </div>
+                    <div class="file-preview" id="filePreview">
+                        <img id="previewImage" class="preview-image" alt="Preview">
+                        <div class="file-name" id="fileName"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="الحجم المطلوب" data-en="Required Size">الحجم المطلوب</label>
+                    <select class="form-select" id="customSize" required onchange="updateCustomPrice()">
+                        <option value="" data-ar="اختر الحجم" data-en="Select Size">اختر الحجم</option>
+                        <option value="5000">A3 - 29.7×42 سم - 5,000 دج</option>
+                        <option value="3000">A4 - 21×29.7 سم - 3,000 دج</option>
+                        <option value="8000">A2 - 42×59.4 سم - 8,000 دج</option>
+                        <option value="1000">A5 - 14.8×21 سم - 1,000 دج</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="تفاصيل إضافية (اختياري)" data-en="Additional Details (Optional)">تفاصيل إضافية (اختياري)</label>
+                    <textarea class="form-textarea" placeholder="أخبرنا عن أي تفاصيل خاصة تريدها في اللوحة..." data-ar="أخبرنا عن أي تفاصيل خاصة تريدها في اللوحة..." data-en="Tell us about any special details you want in the painting..." id="customNotes"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="الولاية" data-en="State">الولاية</label>
+                    <select class="form-select" required id="customState">
+                        <option value="">اختر الولاية</option>
+                        <option value="الجزائر">الجزائر</option>
+                        <option value="وهران">وهران</option>
+                        <option value="سطيف">سطيف</option>
+                        <option value="قسنطينة">قسنطينة</option>
+                        <option value="بسكرة">بسكرة</option>
+                        <option value="البليدة">البليدة</option>
+                        <option value="البويرة">البويرة</option>
+                        <option value="تلمسان">تلمسان</option>
+                        <option value="تيارت">تيارت</option>
+                        <option value="تيزي وزو">تيزي وزو</option>
+                        <option value="الجلفة">الجلفة</option>
+                        <option value="جيجل">جيجل</option>
+                        <option value="سعيدة">سعيدة</option>
+                        <option value="سكيكدة">سكيكدة</option>
+                        <option value="سيدي بلعباس">سيدي بلعباس</option>
+                        <option value="عنابة">عنابة</option>
+                        <option value="قالمة">قالمة</option>
+                        <option value="المدية">المدية</option>
+                        <option value="مستغانم">مستغانم</option>
+                        <option value="المسيلة">المسيلة</option>
+                        <option value="معسكر">معسكر</option>
+                        <option value="ورقلة">ورقلة</option>
+                        <option value="البيض">البيض</option>
+                        <option value="إليزي">إليزي</option>
+                        <option value="برج بوعريريج">برج بوعريريج</option>
+                        <option value="بومرداس">بومرداس</option>
+                        <option value="الطارف">الطارف</option>
+                        <option value="تندوف">تندوف</option>
+                        <option value="تيسمسيلت">تيسمسيلت</option>
+                        <option value="الوادي">الوادي</option>
+                        <option value="خنشلة">خنشلة</option>
+                        <option value="سوق أهراس">سوق أهراس</option>
+                        <option value="تيبازة">تيبازة</option>
+                        <option value="ميلة">ميلة</option>
+                        <option value="عين الدفلى">عين الدفلى</option>
+                        <option value="النعامة">النعامة</option>
+                        <option value="عين تموشنت">عين تموشنت</option>
+                        <option value="غرداية">غرداية</option>
+                        <option value="غليزان">غليزان</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="العنوان الكامل" data-en="Full Address">العنوان الكامل</label>
+                    <input type="text" class="form-input" required placeholder="الشارع، الحي، الرمز البريدي" id="customAddress">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-ar="طريقة التوصيل" data-en="Delivery Method">طريقة التوصيل</label>
+                    <div class="delivery-options">
+                        <div class="delivery-option active" onclick="selectCustomDelivery(this, 600)">
+                            <div class="delivery-method" style="font-weight: 700; margin-bottom: 0.5rem;" data-ar="توصيل للمنزل" data-en="Home Delivery">توصيل للمنزل</div>
+                            <div style="color: var(--primary-gold); font-weight: 600;">600 دج</div>
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 0.3rem;" data-ar="(7-14 يوم عمل)" data-en="(7-14 working days)">(7-14 يوم عمل)</div>
+                        </div>
+                        <div class="delivery-option" onclick="selectCustomDelivery(this, 400)">
+                            <div class="delivery-method" style="font-weight: 700; margin-bottom: 0.5rem;" data-ar="توصيل لمكتب البريد" data-en="Post Office">توصيل لمكتب البريد</div>
+                            <div style="color: var(--primary-gold); font-weight: 600;">400 دج</div>
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 0.3rem;" data-ar="(10-20 يوم عمل)" data-en="(10-20 working days)">(10-20 يوم عمل)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span data-ar="سعر اللوحة" data-en="Painting Price">سعر اللوحة</span>
+                        <span id="customItemPrice">0 دج</span>
+                    </div>
+                    <div class="price-row">
+                        <span data-ar="رسوم التوصيل" data-en="Delivery Fee">رسوم التوصيل</span>
+                        <span id="customDeliveryPrice">600 دج</span>
+                    </div>
+                    <div class="price-row price-total">
+                        <span data-ar="المجموع الكلي" data-en="Total Amount">المجموع الكلي</span>
+                        <span id="customTotalPrice">600 دج</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-order" data-ar="تأكيد الطلب المخصص" data-en="Confirm Custom Order">تأكيد الطلب المخصص</button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-ar="معرض لوحات MD2" data-en="MD2 Art Gallery">معرض لوحات MD2</h3>
+                <p data-ar="نقدم لكم أرقى اللوحات الفنية الأصلية المرسومة بحب وإتقان. نحن متخصصون في جميع أنواع الفنون من الأنمي، الشخصيات، المناظر الطبيعية والمزيد." data-en="We offer the finest original paintings crafted with love and perfection. We specialize in all types of art including anime, characters, landscapes and more.">نقدم لكم أرقى اللوحات الفنية الأصلية المرسومة بحب وإتقان. نحن متخصصون في جميع أنواع الفنون من الأنمي، الشخصيات، المناظر الطبيعية والمزيد.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h3>
+                <p><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></p>
+                <p><a href="#products" data-ar="المعرض" data-en="Gallery">المعرض</a></p>
+                <p><a href="#" onclick="openCustomOrderModal()" data-ar="لوحة مخصصة" data-en="Custom Painting">لوحة مخصصة</a></p>
+                <p><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
+                <p data-ar="الهاتف: 0698987992" data-en="Phone: 0698987992">الهاتف: 0698987992</p>
+                <p data-ar="البريد الإلكتروني: majidoed007@gmail.com" data-en="Email: majidoed007@gmail.com">البريد الإلكتروني: majidoed007@gmail.com</p>
+                <p data-ar="العنوان: قصر البخاري، الجزائر" data-en="Address: Ksar El Boukhari, Algeria">العنوان: قصر البخاري، الجزائر</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</h3>
+                <p data-ar="السبت - الخميس" data-en="Saturday - Thursday">السبت - الخميس</p>
+                <p data-ar="9:00 صباحاً - 8:00 مساءً" data-en="9:00 AM - 8:00 PM">9:00 صباحاً - 8:00 مساءً</p>
+                <p data-ar="الجمعة: مغلق" data-en="Friday: Closed">الجمعة: مغلق</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p data-ar="جميع الحقوق محفوظة © 2026 معرض لوحات MD2" data-en="All Rights Reserved © 2026 MD2 Art Gallery">جميع الحقوق محفوظة © 2026 معرض لوحات MD2</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات EmailJS
+        const EMAILJS_CONFIG = {
+            SERVICE_ID: "service_39hzfgn",
+            TEMPLATE_ID: "template_34j6xe8",
+            PUBLIC_KEY: "6v0uTK1N2Rm8F334e"
+        };
+
+        // تهيئة EmailJS
+        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+
+        // متغيرات عامة
+        let currentLang = 'ar';
+        let currentDeliveryFee = 600;
+        let currentItemPrice = 3000;
+        let customDeliveryFee = 600;
+        let customItemPrice = 0;
+        let currentProductInfo = {
+            title: 'لوحة فنية - A4',
+            size: 'A4',
+            price: 3000,
+            imageUrl: 'https://i.imgur.com/HhS71jP.jpeg'
+        };
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('EmailJS initialized successfully');
+            
+            // تحميل التفضيلات
+            const savedTheme = localStorage.getItem('theme');
+            const savedLang = localStorage.getItem('language');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            if (savedLang === 'en') {
+                toggleLanguage();
+            }
+            
+            // تهيئة الأسعار
+            updateCustomPrice();
+            setupSizeOptions();
+            setupFileUpload();
+            setupAnimations();
+            
+            console.log('MD2 Art Gallery initialized successfully!');
+        });
+
+        // تبديل اللغة
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            const langButton = document.querySelector('.lang-toggle');
+            const paperSizesBtn = document.querySelector('.paper-sizes-btn');
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                langButton.textContent = 'عربي';
+                if (paperSizesBtn) paperSizesBtn.textContent = 'Paper Sizes';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                langButton.textContent = 'EN';
+                if (paperSizesBtn) paperSizesBtn.textContent = 'أحجام الورق';
+            }
+
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    el.textContent = text;
+                    if (el.hasAttribute('placeholder')) {
+                        el.setAttribute('placeholder', text);
+                    }
+                }
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        // تبديل السمة
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // قائمة الجوال
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // أحجام الورق
+        function openPaperSizesModal() {
+            document.getElementById('paperSizesModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaperSizesModal() {
+            document.getElementById('paperSizesModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // إعداد خيارات الأحجام
+        function setupSizeOptions() {
+            document.querySelectorAll('.size-option').forEach(button => {
+                button.addEventListener('click', function() {
+                    const parent = this.closest('.product-options');
+                    parent.querySelectorAll('.size-option').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const price = parseInt(this.getAttribute('data-price'));
+                    const size = this.getAttribute('data-size');
+                    const priceElement = this.closest('.product-info').querySelector('.product-price');
+                    priceElement.textContent = price.toLocaleString('ar-DZ') + ' دج';
+                    
+                    // تحديث معلومات المنتج
+                    currentProductInfo.size = size;
+                    currentProductInfo.price = price;
+                });
+            });
+        }
+
+        // فتح نافذة الطلب
+        function openOrderModal(button) {
+            const card = button.closest('.product-card');
+            const activeSize = card.querySelector('.size-option.active');
+            const price = parseInt(activeSize.getAttribute('data-price'));
+            const size = activeSize.getAttribute('data-size');
+            const image = card.querySelector('.product-image').src;
+            const title = 'لوحة فنية - ' + size;
+            
+            // تخزين معلومات المنتج
+            currentProductInfo = {
+                title: title,
+                size: size,
+                price: price,
+                imageUrl: image
+            };
+            
+            currentItemPrice = price;
+            
+            document.getElementById('itemPrice').textContent = price.toLocaleString('ar-DZ') + ' دج';
+            updateTotal();
+            
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق نافذة الطلب
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // فتح نافذة الطلب المخصص
+        function openCustomOrderModal() {
+            document.getElementById('customOrderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق نافذة الطلب المخصص
+        function closeCustomOrderModal() {
+            document.getElementById('customOrderModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            document.getElementById('filePreview').classList.remove('active');
+            document.getElementById('fileInput').value = '';
+        }
+
+        // إعداد رفع الملفات
+        function setupFileUpload() {
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const filePreview = document.getElementById('filePreview');
+            const previewImage = document.getElementById('previewImage');
+            const fileName = document.getElementById('fileName');
+
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+
+            fileUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadArea.classList.add('dragover');
+            });
+
+            fileUploadArea.addEventListener('dragleave', () => {
+                fileUploadArea.classList.remove('dragover');
+            });
+
+            fileUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) handleFile(files[0]);
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) handleFile(e.target.files[0]);
+            });
+
+            function handleFile(file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(currentLang === 'ar' ? 'حجم الملف كبير جداً! الحد الأقصى 5MB' : 'File too large! Maximum 5MB');
+                    return;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    alert(currentLang === 'ar' ? 'يرجى اختيار ملف صورة' : 'Please select an image file');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    fileName.textContent = file.name;
+                    filePreview.classList.add('active');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // تحديث سعر الطلب المخصص
+        function updateCustomPrice() {
+            const sizeSelect = document.getElementById('customSize');
+            customItemPrice = parseInt(sizeSelect.value) || 0;
+            document.getElementById('customItemPrice').textContent = customItemPrice.toLocaleString('ar-DZ') + ' دج';
+            updateCustomTotal();
+        }
+
+        // اختيار طريقة التوصيل
+        function selectDelivery(element, fee) {
+            document.querySelectorAll('#orderModal .delivery-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+            currentDeliveryFee = fee;
+            document.getElementById('deliveryPrice').textContent = fee.toLocaleString('ar-DZ') + ' دج';
+            updateTotal();
+        }
+
+        function selectCustomDelivery(element, fee) {
+            document.querySelectorAll('#customOrderModal .delivery-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+            customDeliveryFee = fee;
+            document.getElementById('customDeliveryPrice').textContent = fee.toLocaleString('ar-DZ') + ' دج';
+            updateCustomTotal();
+        }
+
+        // تحديث السعر الكلي
+        function updateTotal() {
+            const total = currentItemPrice + currentDeliveryFee;
+            document.getElementById('totalPrice').textContent = total.toLocaleString('ar-DZ') + ' دج';
+        }
+
+        function updateCustomTotal() {
+            const total = customItemPrice + customDeliveryFee;
+            document.getElementById('customTotalPrice').textContent = total.toLocaleString('ar-DZ') + ' دج';
+        }
+
+        // إرسال البريد الإلكتروني عبر EmailJS
+        async function sendOrderEmail(formData, isCustom = false) {
+            try {
+                // إعداد معلمات البريد
+                const templateParams = {
+                    to_email: 'majidoed007@gmail.com',
+                    customer_name: formData.name,
+                    customer_phone: formData.phone,
+                    customer_email: formData.email || 'غير محدد',
+                    customer_state: formData.state,
+                    customer_address: formData.address,
+                    delivery_method: formData.deliveryMethod,
+                    delivery_fee: formData.deliveryFee.toLocaleString('ar-DZ') + ' دج',
+                    order_type: isCustom ? 'لوحة مخصصة' : 'لوحة جاهزة',
+                    order_date: new Date().toLocaleDateString('ar-DZ'),
+                    order_time: new Date().toLocaleTimeString('ar-DZ'),
+                    reply_to: formData.email || 'majidoed007@gmail.com'
+                };
+
+                // إضافة معلومات خاصة بالمنتج
+                if (isCustom) {
+                    templateParams.product_title = 'لوحة مخصصة';
+                    templateParams.product_size = formData.size;
+                    templateParams.product_price = formData.itemPrice.toLocaleString('ar-DZ') + ' دج';
+                    templateParams.total_price = formData.totalPrice.toLocaleString('ar-DZ') + ' دج';
+                    templateParams.additional_notes = formData.notes || 'لا توجد ملاحظات إضافية';
+                    templateParams.has_image = 'نعم';
+                } else {
+                    templateParams.product_title = currentProductInfo.title;
+                    templateParams.product_size = currentProductInfo.size;
+                    templateParams.product_price = currentProductInfo.price.toLocaleString('ar-DZ') + ' دج';
+                    templateParams.total_price = formData.totalPrice.toLocaleString('ar-DZ') + ' دج';
+                    templateParams.product_image = currentProductInfo.imageUrl;
+                }
+
+                // إرسال البريد
+                const response = await emailjs.send(
+                    EMAILJS_CONFIG.SERVICE_ID,
+                    EMAILJS_CONFIG.TEMPLATE_ID,
+                    templateParams,
+                    EMAILJS_CONFIG.PUBLIC_KEY
+                );
+
+                console.log('Email sent successfully:', response);
+                return { success: true, message: 'تم إرسال الطلب بنجاح!' };
+                
+            } catch (error) {
+                console.error('Email sending failed:', error);
+                return { 
+                    success: false, 
+                    message: currentLang === 'ar' 
+                        ? 'حدث خطأ في إرسال الطلب. يرجى المحاولة مرة أخرى أو الاتصال على 0698987992'
+                        : 'Error sending order. Please try again or contact 0698987992'
+                };
+            }
+        }
+
+        // إرسال الطلب العادي
+        async function submitOrder(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = {
+                name: document.getElementById('orderName').value,
+                phone: document.getElementById('orderPhone').value,
+                email: document.getElementById('orderEmail').value,
+                state: document.getElementById('orderState').value,
+                address: document.getElementById('orderAddress').value,
+                deliveryMethod: document.querySelector('#orderModal .delivery-option.active .delivery-method').textContent,
+                deliveryFee: currentDeliveryFee,
+                itemPrice: currentItemPrice,
+                totalPrice: currentItemPrice + currentDeliveryFee
+            };
+
+            const submitButton = form.querySelector('.submit-order');
+            const originalText = submitButton.textContent;
+            
+            submitButton.innerHTML = '<span class="loading"></span>';
+            submitButton.disabled = true;
+
+            // إرسال البريد
+            const result = await sendOrderEmail(formData, false);
+            
+            if (result.success) {
+                const message = currentLang === 'ar' 
+                    ? '✅ تم إرسال طلبك بنجاح!\nسنتواصل معك قريباً على الرقم: ' + formData.phone + 
+                      '\n\nرقم التواصل: 0698987992\nالبريد الإلكتروني: majidoed007@gmail.com'
+                    : '✅ Your order has been submitted successfully!\nWe will contact you soon at: ' + formData.phone + 
+                      '\n\nContact: 0698987992\nEmail: majidoed007@gmail.com';
+                
+                alert(message);
+                closeOrderModal();
+                form.reset();
+            } else {
+                alert(result.message);
+            }
+            
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+        }
+
+        // إرسال الطلب المخصص
+        async function submitCustomOrder(event) {
+            event.preventDefault();
+            
+            // التحقق من وجود صورة
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert(currentLang === 'ar' 
+                    ? 'يرجى اختيار صورة للوحة المخصصة' 
+                    : 'Please select an image for the custom painting');
+                return;
+            }
+            
+            const form = event.target;
+            const formData = {
+                name: document.getElementById('customName').value,
+                phone: document.getElementById('customPhone').value,
+                email: document.getElementById('customEmail').value,
+                state: document.getElementById('customState').value,
+                address: document.getElementById('customAddress').value,
+                size: document.getElementById('customSize').selectedOptions[0].text,
+                itemPrice: customItemPrice,
+                deliveryMethod: document.querySelector('#customOrderModal .delivery-option.active .delivery-method').textContent,
+                deliveryFee: customDeliveryFee,
+                totalPrice: customItemPrice + customDeliveryFee,
+                notes: document.getElementById('customNotes').value,
+                hasImage: true
+            };
+
+            const submitButton = form.querySelector('.submit-order');
+            const originalText = submitButton.textContent;
+            
+            submitButton.innerHTML = '<span class="loading"></span>';
+            submitButton.disabled = true;
+
+            // إرسال البريد
+            const result = await sendOrderEmail(formData, true);
+            
+            if (result.success) {
+                const message = currentLang === 'ar' 
+                    ? '✅ تم إرسال طلبك المخصص بنجاح!\nسنبدأ العمل على لوحتك قريباً.\n\n' +
+                      'رقم التواصل: 0698987992\nالبريد الإلكتروني: majidoed007@gmail.com'
+                    : '✅ Your custom order has been submitted successfully!\nWe will start working on your painting soon.\n\n' +
+                      'Contact: 0698987992\nEmail: majidoed007@gmail.com';
+                
+                alert(message);
+                closeCustomOrderModal();
+                form.reset();
+                document.getElementById('filePreview').classList.remove('active');
+            } else {
+                alert(result.message);
+            }
+            
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+        }
+
+        // إعداد الرسوم المتحركة
+        function setupAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        }
+
+        // إغلاق النوافذ بالنقر خارجها
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) closeOrderModal();
+        });
+
+        document.getElementById('customOrderModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCustomOrderModal();
+        });
+
+        document.getElementById('paperSizesModal').addEventListener('click', function(e) {
+            if (e.target === this) closePaperSizesModal();
+        });
+
+        // إغلاق النوافذ بالزر ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeOrderModal();
+                closeCustomOrderModal();
+                closePaperSizesModal();
+                document.querySelector('.nav-links').classList.remove('active');
+            }
+        });
+
+        // التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    document.querySelector('.nav-links').classList.remove('active');
+                    target.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                }
+            });
+        });
+
+        // إغلاق قائمة الجوال بالنقر خارجها
+        document.addEventListener('click', function(e) {
+            const navLinks = document.querySelector('.nav-links');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (navLinks.classList.contains('active') && 
+                !navLinks.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // التعامل مع تغيير حجم النافذة
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.querySelector('.nav-links').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
